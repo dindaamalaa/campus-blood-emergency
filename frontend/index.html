@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Blood Emergency</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="mobile-frame">
+
+  <div id="alert-box" class="alert-box hidden"></div>
+
+
+  <section id="page-login" class="screen">
+    <header class="login-header">
+      <h1>Campus Blood Emergency</h1>
+    </header>
+    <div class="login-body">
+      <h2 id="auth-title" class="auth-title">Masuk dengan Email kampus</h2>
+      <form id="auth-form">
+        <div class="input-group">
+          <span class="input-icon">✉</span>
+          <input type="email" id="email_kampus" placeholder="nama@kampus.ac.id" required />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" placeholder="Password" required />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-primary-red">Masuk</button>
+      </form>
+      <p class="auth-switch">
+        <span id="auth-switch-text">Belum punya akun?</span>
+        <a href="#" id="auth-switch-link">Daftar di sini</a>
+      </p>
+    </div>
+  </section>
+
+
+  <section id="page-profil" class="screen hidden">
+    <div class="screen-content">
+      <h2 class="page-heading-center">Lengkapi Profil Pendonor</h2>
+      <form id="profil-form">
+        <div class="section-label"><span>👤</span><span>Identitas</span></div>
+        <div class="input-group"><span class="input-icon">👤</span><input type="text" id="nama_lengkap" placeholder="Nama Lengkap" required /></div>
+        <div class="input-group"><span class="input-icon">▤</span><input type="text" id="nim_id_civitas" placeholder="NIM / ID Civitas" required /></div>
+        <div class="input-group"><span class="input-icon">☎</span><input type="tel" id="no_telepon" placeholder="Nomor Telepon" required /></div>
+        <div class="input-group"><span class="input-icon">🏢</span><input type="text" id="fakultas_unit" placeholder="Fakultas / Unit" required /></div>
+
+        <div class="section-label mt-16"><span>🩸</span><span>Golongan Darah</span></div>
+        <div class="blood-chips" id="blood-chips">
+          <button type="button" class="chip active" data-value="A">A</button>
+          <button type="button" class="chip" data-value="B">B</button>
+          <button type="button" class="chip" data-value="AB">AB</button>
+          <button type="button" class="chip" data-value="O">O</button>
+          <button type="button" class="chip" data-value="Belum Tahu">Belum Tahu</button>
+        </div>
+        <input type="hidden" id="golongan_darah" value="A" />
+
+        <div class="toggle-row">
+          <label class="switch">
+            <input type="checkbox" id="bersedia_donor" checked />
+            <span class="slider"></span>
+          </label>
+          <span class="toggle-text">Saya bersedia menjadi pendonor darah</span>
+        </div>
+        <button type="submit" class="btn-primary-red mt-24">Simpan Profil Pendonor</button>
+        <button type="button" id="btn-batal-profil" class="btn-outline-blue mt-12 hidden">Batal</button>
+      </form>
+    </div>
+  </section>
+
+
+  <section id="page-beranda" class="screen hidden">
+    <div class="screen-content has-bottom-nav">
+
+      <div id="success-banner" class="success-banner hidden">
+        <span class="check-icon">✓</span>
+        <span id="success-banner-text">Profil pendonor berhasil disimpan</span>
+      </div>
+
+
+      <div id="tab-beranda" class="tab-view">
+        <div class="greeting-box">
+          <h2 id="greeting-name">Halo, Pendonor!</h2>
+          <p>Terima kasih sudah siap berbagi kehidupan.</p>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <div>
+              <h3>Setetes darah,<br />besar artinya.</h3>
+              <p>Temukan jadwal donor dan mulai langkah pertamamu.</p>
+            </div>
+            <div class="blood-drop-icon">🩸</div>
+          </div>
+          <button type="button" class="btn-hero-cta" onclick="switchTab('jadwal')">
+            <span>Cari Jadwal Donor</span><span>→</span>
+          </button>
+        </div>
+
+        <div class="section-block">
+          <h4 class="block-title">Profil pendonor</h4>
+          <div class="info-card clickable" id="btn-edit-profil">
+            <div class="card-icon-circle green-soft">✓</div>
+            <div class="card-body">
+              <strong>Profil sudah lengkap</strong>
+              <p>Kelola identitas dan golongan darah</p>
+              <span class="link-red">Lihat profil</span>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h4 class="block-title">Jadwal donormu</h4>
+          <div id="beranda-jadwal-list">
+            <div class="info-card">
+              <div class="card-icon-square gray-soft">📅</div>
+              <div class="card-body">
+                <strong>Belum ada jadwal donor</strong>
+                <p>Jadwal yang kamu pilih akan tampil di sini.</p>
+                <a href="#" class="link-red" onclick="switchTab('jadwal'); return false;">Temukan jadwal</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card clickable mt-12" onclick="alert('Panduan Donor: Pastikan tidur cukup, sudah makan sebelum donor, dan membawa kartu identitas civitas.')">
+          <div class="card-icon-circle red-soft">♥</div>
+          <div class="card-body">
+            <strong>Pertama kali donor?</strong>
+            <p>Baca panduan persiapan donor</p>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="info-card clickable mt-12" id="btn-beranda-panduan-p3k">
+          <div class="card-icon-circle red-soft">🩹</div>
+          <div class="card-body">
+            <strong>Butuh Pertolongan Pertama?</strong>
+            <p>Lihat panduan P3K untuk menghadapi kondisi darurat.</p>
+            <span class="link-red">Lihat panduan P3K</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+      </div>
+
+
+      <div id="tab-jadwal" class="tab-view hidden">
+        <h2 class="tab-title">Jadwal Donor Kampus</h2>
+        <p class="tab-subtitle">Pilih kegiatan donor darah yang ingin kamu ikuti.</p>
+        <div id="daftar-kegiatan" class="donor-list mt-16">
+          <p class="p3k-loading">Memuat kegiatan donor...</p>
+        </div>
+      </div>
+
+
+      <div id="halaman-detail-kegiatan" class="donor-page hidden">
+        <button type="button" class="p3k-back-btn" id="btn-kembali-kegiatan">← Kembali ke Jadwal</button>
+        <div id="detail-kegiatan-content"></div>
+      </div>
+
+
+      <div id="halaman-form-pendaftaran" class="donor-page hidden">
+        <button type="button" class="p3k-back-btn" id="btn-kembali-form">← Kembali</button>
+        <h2 class="tab-title">Formulir Pendaftaran</h2>
+        <p class="tab-subtitle">Periksa data diri dan konfirmasi kondisi kesehatan sebelum mendaftar.</p>
+
+        <div id="form-event-summary" class="donor-event-summary mt-16"></div>
+
+        <form id="form-pendaftaran-donor" class="mt-16">
+          <h3 class="block-title">Identitas Pendonor</h3>
+          <div class="donor-form-field">
+            <label>Nama Lengkap</label>
+            <input type="text" id="daftar-nama" readonly />
+          </div>
+          <div class="donor-form-field">
+            <label>NIM / ID Civitas</label>
+            <input type="text" id="daftar-nim" readonly />
+          </div>
+          <div class="donor-form-field">
+            <label>Nomor Telepon</label>
+            <input type="text" id="daftar-telepon" readonly />
+          </div>
+          <div class="donor-form-field">
+            <label>Fakultas / Unit</label>
+            <input type="text" id="daftar-fakultas" readonly />
+          </div>
+          <div class="donor-form-field">
+            <label>Golongan Darah</label>
+            <input type="text" id="daftar-goldar" readonly />
+          </div>
+
+          <div class="health-confirmation">
+            <label class="health-checkbox">
+              <input type="checkbox" id="konfirmasi-kesehatan" required />
+              <span>Saya menyatakan bahwa saya telah membaca dan memahami persyaratan kesehatan donor serta akan menyampaikan kondisi kesehatan yang sebenarnya kepada petugas.</span>
+            </label>
+            <p>Konfirmasi ini bukan penetapan kelayakan medis. Pemeriksaan dan keputusan akhir tetap dilakukan oleh petugas kesehatan.</p>
+          </div>
+
+          <button type="submit" id="btn-kirim-pendaftaran" class="btn-primary-red mt-16">Kirim Pendaftaran</button>
+        </form>
+      </div>
+
+
+      <div id="halaman-pendaftaran-berhasil" class="donor-page hidden">
+        <div class="registration-success">
+          <div class="success-check">✓</div>
+          <h2>Pendaftaran Berhasil!</h2>
+          <p>Pendaftaran kegiatan donor kamu sudah tersimpan.</p>
+          <div id="berhasil-event-info" class="donor-event-summary mt-16"></div>
+          <p class="success-note">Silakan datang sesuai jadwal kegiatan dan ikuti pemeriksaan dari petugas donor.</p>
+          <button type="button" id="btn-lihat-riwayat-pendaftaran" class="btn-primary-red mt-16">Lihat Jadwal Saya</button>
+          <button type="button" id="btn-kembali-beranda" class="btn-outline-blue mt-12">Kembali ke Beranda</button>
+        </div>
+      </div>
+
+
+      <div id="tab-p3k" class="tab-view hidden">
+        <div id="p3k-beranda">
+          <h2 class="tab-title">Pertolongan Pertama (P3K)</h2>
+          <p class="tab-subtitle">Informasi pertolongan pertama untuk membantu menghadapi kondisi darurat di lingkungan kampus.</p>
+          <div class="p3k-hero-card">
+            <div class="p3k-hero-icon">🩹</div>
+            <h3>Kenali tindakan pertolongan pertama</h3>
+            <p>Pelajari langkah awal untuk membantu seseorang sebelum mendapatkan penanganan medis.</p>
+          </div>
+          <h3 class="block-title mt-16">Layanan P3K</h3>
+          <div class="info-card clickable mt-12" id="btn-p3k-kontak">
+            <div class="card-icon-circle red-soft">☎</div>
+            <div class="card-body"><strong>Kontak Darurat</strong><p>Hubungi petugas dan layanan darurat.</p><span class="link-red">Lihat kontak</span></div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="info-card clickable mt-12" id="btn-p3k-panduan">
+            <div class="card-icon-circle red-soft">📖</div>
+            <div class="card-body"><strong>Panduan P3K</strong><p>Pelajari panduan pertolongan pertama.</p><span class="link-red">Lihat panduan</span></div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="p3k-warning mt-16">
+            <strong>Perhatian!</strong>
+            <p>P3K merupakan pertolongan awal dan bukan pengganti penanganan tenaga medis. Untuk kondisi darurat, segera hubungi petugas medis atau layanan darurat.</p>
+          </div>
+        </div>
+
+        <div id="p3k-kontak-page" class="hidden">
+          <button type="button" class="p3k-back-btn" id="btn-kembali-p3k-kontak">← Kembali</button>
+          <h2 class="tab-title">Kontak Darurat</h2>
+          <p class="tab-subtitle">Daftar kontak yang dapat dihubungi saat membutuhkan bantuan.</p>
+          <div id="p3k-kontak-list"><p class="p3k-loading">Memuat kontak darurat...</p></div>
+        </div>
+
+        <div id="p3k-panduan-page" class="hidden">
+          <button type="button" class="p3k-back-btn" id="btn-kembali-p3k-panduan">← Kembali</button>
+          <h2 class="tab-title">Panduan P3K</h2>
+          <p class="tab-subtitle">Pilih panduan sesuai kondisi yang sedang dihadapi.</p>
+          <div id="p3k-kategori-list"></div>
+          <div id="p3k-panduan-list"><p class="p3k-loading">Memuat panduan P3K...</p></div>
+        </div>
+
+        <div id="p3k-detail-page" class="hidden">
+          <button type="button" class="p3k-back-btn" id="btn-kembali-p3k-detail">← Kembali</button>
+          <div id="p3k-detail-content"><p class="p3k-loading">Memuat detail panduan...</p></div>
+        </div>
+      </div>
+
+
+      <div id="tab-riwayat" class="tab-view hidden">
+        <h2 class="tab-title">Riwayat Donor</h2>
+        <p class="tab-subtitle">Pantau catatan donor dan perkiraan jadwal donor berikutnya.</p>
+
+        <div class="donor-estimation-card mt-16">
+          <h3>Jadwal Donor Terakhir</h3>
+          <div class="estimation-date-row">
+            <div>
+              <span class="estimation-label">Donor terakhir</span>
+              <strong id="tanggal-donor-terakhir">Belum ada data</strong>
+            </div>
+            <div>
+              <span class="estimation-label">Perkiraan bisa donor kembali</span>
+              <strong id="tanggal-bisa-donor">Belum tersedia</strong>
+            </div>
+          </div>
+          <p class="estimation-note">Estimasi menggunakan jarak 60 hari dari donor terakhir yang telah diverifikasi. Ini bukan penetapan kelayakan medis.</p>
+        </div>
+
+        <h3 class="block-title mt-24">Riwayat Donor Terverifikasi</h3>
+        <div id="riwayat-donor-list" class="donor-list mt-12">
+          <p class="p3k-loading">Memuat riwayat donor...</p>
+        </div>
+
+        <h3 class="block-title mt-24">Pendaftaran Kegiatan</h3>
+        <div id="pendaftaran-saya-list" class="donor-list mt-12">
+          <p class="p3k-loading">Memuat pendaftaran...</p>
+        </div>
+      </div>
+
+
+      <div id="tab-profil" class="tab-view hidden">
+        <h2 class="tab-title">Profil Saya</h2>
+        <div class="info-card mt-16">
+          <div class="card-body" id="profile-summary-box"></div>
+        </div>
+        <button type="button" id="btn-ubah-profil-tab" class="btn-outline-blue mt-16">Edit Profil Pendonor</button>
+        <button type="button" id="btn-logout" class="btn-primary-red mt-12">Keluar (Logout)</button>
+      </div>
+
+    </div>
+
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-tab="beranda">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="jadwal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Jadwal</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="p3k">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+        <span>P3K</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="riwayat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Riwayat</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="profil">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
